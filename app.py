@@ -18,9 +18,27 @@ st.set_page_config(
     initial_sidebar_state="collapsed" if is_qr_join_mode else "expanded"
 )
 
-# --- CLEAN MODERN UI/UX STYLING ---
+# --- VIBRANT COLORFUL AURORA GLASSMORPHISM UI/UX ---
 st.markdown("""
 <style>
+    /* Colorful Aurora Mesh Background */
+    .stApp {
+        background:
+            radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.38) 0px, transparent 50%),
+            radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.30) 0px, transparent 50%),
+            radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.28) 0px, transparent 50%),
+            radial-gradient(at 0% 100%, rgba(14, 165, 233, 0.34) 0px, transparent 50%),
+            linear-gradient(135deg, #0b1120 0%, #161b33 50%, #0f172a 100%);
+        background-attachment: fixed;
+        color: #f8fafc;
+    }
+
+    [data-testid="stSidebar"] {
+        background: rgba(15, 23, 42, 0.78) !important;
+        backdrop-filter: blur(18px);
+        border-right: 1px solid rgba(168, 85, 247, 0.28);
+    }
+
     .block-container {
         padding-top: 1.4rem;
         padding-bottom: 2.5rem;
@@ -29,12 +47,15 @@ st.markdown("""
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
 
+    /* Colorful Gradient Hero Banner */
     .hero-banner {
-        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-        border: 1px solid rgba(148, 163, 184, 0.2);
-        border-radius: 16px;
-        padding: 1.35rem 1.75rem;
-        margin-bottom: 1.2rem;
+        background: linear-gradient(125deg, rgba(79, 70, 229, 0.55) 0%, rgba(147, 51, 234, 0.45) 45%, rgba(6, 182, 212, 0.45) 100%);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        box-shadow: 0 12px 32px rgba(79, 70, 229, 0.25);
+        border-radius: 18px;
+        padding: 1.4rem 1.8rem;
+        margin-bottom: 1.25rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -42,91 +63,106 @@ st.markdown("""
         gap: 1rem;
     }
     .hero-title {
-        color: #f8fafc;
-        font-size: 1.6rem;
-        font-weight: 700;
+        color: #ffffff;
+        font-size: 1.65rem;
+        font-weight: 800;
         margin: 0;
         letter-spacing: -0.02em;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
     .hero-sub {
-        color: #94a3b8;
-        font-size: 0.88rem;
+        color: #e0e7ff;
+        font-size: 0.9rem;
         margin: 0.25rem 0 0 0;
     }
     .hero-pill {
-        background: rgba(16, 185, 129, 0.15);
-        color: #34d399;
-        border: 1px solid rgba(16, 185, 129, 0.35);
-        padding: 0.35rem 0.85rem;
+        background: linear-gradient(90deg, #10b981, #06b6d4);
+        color: #ffffff;
+        padding: 0.4rem 0.95rem;
         border-radius: 999px;
         font-size: 0.8rem;
-        font-weight: 600;
+        font-weight: 700;
+        box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
     }
 
+    /* Glass Counter Status Cards */
     .counter-card {
         background: rgba(30, 41, 59, 0.55);
-        border: 1px solid rgba(148, 163, 184, 0.18);
-        border-radius: 14px;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 15px;
         padding: 1rem 1.2rem;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
     }
     .counter-card.active {
-        border-left: 4px solid #10b981;
-        background: rgba(16, 185, 129, 0.08);
+        border-left: 4px solid #34d399;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(6, 182, 212, 0.14));
+        border-color: rgba(52, 211, 153, 0.45);
     }
     .counter-card.idle {
-        border-left: 4px solid #64748b;
-        opacity: 0.82;
+        border-left: 4px solid #818cf8;
+        opacity: 0.88;
     }
     .counter-name {
         font-size: 0.76rem;
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        color: #94a3b8;
-        font-weight: 600;
+        color: #c7d2fe;
+        font-weight: 700;
         margin-bottom: 0.25rem;
     }
     .counter-token {
-        font-size: 1.3rem;
-        font-weight: 700;
-        color: #f8fafc;
+        font-size: 1.32rem;
+        font-weight: 800;
+        color: #ffffff;
         margin: 0;
     }
     .counter-meta {
         font-size: 0.8rem;
-        color: #cbd5e1;
-        margin-top: 0.25rem;
+        color: #e2e8f0;
+        margin-top: 0.3rem;
     }
 
+    /* Colorful Gradient KPI Strip Cards */
     .kpi-card {
-        background: rgba(30, 41, 59, 0.4);
-        border: 1px solid rgba(148, 163, 184, 0.15);
-        border-radius: 12px;
-        padding: 0.85rem 1.1rem;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 14px;
+        padding: 0.9rem 1.1rem;
         text-align: center;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
     }
+    .kpi-blue { background: linear-gradient(135deg, rgba(59, 130, 246, 0.28), rgba(99, 102, 241, 0.22)); }
+    .kpi-purple { background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(236, 72, 153, 0.22)); }
+    .kpi-amber { background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(249, 115, 22, 0.22)); }
+    .kpi-emerald { background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(20, 184, 166, 0.22)); }
+
     .kpi-label {
         font-size: 0.74rem;
-        color: #94a3b8;
+        color: #e2e8f0;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
+        letter-spacing: 0.06em;
+        font-weight: 600;
         margin-bottom: 0.2rem;
     }
     .kpi-val {
-        font-size: 1.4rem;
-        font-weight: 700;
-        color: #f8fafc;
+        font-size: 1.48rem;
+        font-weight: 800;
+        color: #ffffff;
     }
     .kpi-sub {
-        font-size: 0.74rem;
-        color: #38bdf8;
+        font-size: 0.75rem;
+        color: #bae6fd;
         margin-top: 0.15rem;
     }
 
+    /* Queue Row Cards */
     .queue-item {
-        background: rgba(30, 41, 59, 0.45);
-        border: 1px solid rgba(148, 163, 184, 0.15);
-        border-radius: 12px;
-        padding: 0.75rem 1rem;
+        background: rgba(30, 41, 59, 0.52);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(165, 180, 252, 0.2);
+        border-radius: 13px;
+        padding: 0.78rem 1rem;
         margin-bottom: 0.55rem;
         display: flex;
         justify-content: space-between;
@@ -135,76 +171,80 @@ st.markdown("""
         gap: 0.5rem;
     }
     .token-badge {
-        background: #0f172a;
-        color: #38bdf8;
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        font-weight: 700;
-        padding: 0.25rem 0.65rem;
+        background: linear-gradient(135deg, #6366f1, #06b6d4);
+        color: #ffffff;
+        font-weight: 800;
+        padding: 0.28rem 0.7rem;
         border-radius: 8px;
         font-size: 0.88rem;
         margin-right: 0.6rem;
+        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
     }
     .tag-prio {
-        background: rgba(239, 68, 68, 0.15);
-        color: #f87171;
-        border: 1px solid rgba(239, 68, 68, 0.35);
-        padding: 0.18rem 0.55rem;
+        background: rgba(244, 63, 94, 0.24);
+        color: #fda4af;
+        border: 1px solid rgba(244, 63, 94, 0.5);
+        padding: 0.18rem 0.58rem;
         border-radius: 999px;
         font-size: 0.73rem;
-        font-weight: 600;
+        font-weight: 700;
     }
     .tag-grace {
-        background: rgba(245, 158, 11, 0.15);
-        color: #fbbf24;
-        border: 1px solid rgba(245, 158, 11, 0.35);
-        padding: 0.18rem 0.55rem;
+        background: rgba(245, 158, 11, 0.24);
+        color: #fde047;
+        border: 1px solid rgba(245, 158, 11, 0.5);
+        padding: 0.18rem 0.58rem;
         border-radius: 999px;
         font-size: 0.73rem;
-        font-weight: 600;
+        font-weight: 700;
     }
     .tag-norm {
-        background: rgba(16, 185, 129, 0.15);
-        color: #34d399;
-        border: 1px solid rgba(16, 185, 129, 0.35);
-        padding: 0.18rem 0.55rem;
+        background: rgba(16, 185, 129, 0.22);
+        color: #6ee7b7;
+        border: 1px solid rgba(16, 185, 129, 0.45);
+        padding: 0.18rem 0.58rem;
         border-radius: 999px;
         font-size: 0.73rem;
-        font-weight: 600;
+        font-weight: 700;
     }
     .wait-pill {
-        font-size: 0.79rem;
-        color: #94a3b8;
+        font-size: 0.8rem;
+        color: #cbd5e1;
         font-weight: 500;
     }
     .ticket-pass {
-        background: linear-gradient(145deg, #0f172a, #1e293b);
-        border: 1.5px dashed rgba(56, 189, 248, 0.5);
+        background: linear-gradient(145deg, rgba(79, 70, 229, 0.45), rgba(6, 182, 212, 0.35));
+        backdrop-filter: blur(14px);
+        border: 1.5px dashed rgba(125, 211, 252, 0.75);
         border-radius: 16px;
         padding: 1.15rem;
         margin-top: 1rem;
         text-align: center;
+        box-shadow: 0 8px 24px rgba(6, 182, 212, 0.25);
     }
     .ticket-pass-num {
-        font-size: 2.15rem;
-        font-weight: 800;
-        color: #38bdf8;
+        font-size: 2.25rem;
+        font-weight: 900;
+        color: #ffffff;
         letter-spacing: 0.03em;
         margin: 0.2rem 0;
+        text-shadow: 0 2px 12px rgba(56, 189, 248, 0.6);
     }
     .wa-bubble {
-        background: #064e3b;
+        background: linear-gradient(145deg, #065f46, #047857);
         color: #ecfdf5;
-        border-left: 4px solid #10b981;
+        border-left: 4px solid #34d399;
         border-radius: 12px;
         padding: 0.95rem 1.1rem;
         font-size: 0.88rem;
         line-height: 1.45;
         white-space: pre-wrap;
+        box-shadow: 0 6px 18px rgba(4, 120, 87, 0.35);
     }
     .section-label {
-        font-size: 1.02rem;
-        font-weight: 600;
-        color: #e2e8f0;
+        font-size: 1.04rem;
+        font-weight: 700;
+        color: #f1f5f9;
         margin-bottom: 0.7rem;
     }
 </style>
@@ -326,8 +366,20 @@ MESSAGE_TEMPLATES = {
     }
 }
 
-# --- UNIVERSAL SECTOR PRESETS ---
+# --- UNIVERSAL SECTOR PRESETS (COMMON FOR ALL QUEUES BY DEFAULT) ---
+DEFAULT_SECTOR = "🌐 Universal Queue (All Sectors)"
+
 SECTOR_CONFIGS = {
+    "🌐 Universal Queue (All Sectors)": {
+        "prefix": "Q-",
+        "entity_label": "Visitor",
+        "counters": ["Counter 1", "Counter 2", "Counter 3"],
+        "practitioner": "Service Desk",
+        "priority_label": "Priority / VIP / Emergency",
+        "normal_label": "Standard Queue",
+        "default_mins": 3.0,
+        "banner": "All-in-One Virtual Queue for Clinics, Events, Canteens, Offices & Salons"
+    },
     "🏥 Clinic & Diagnostic Lab": {
         "prefix": "P-",
         "entity_label": "Patient",
@@ -357,16 +409,6 @@ SECTOR_CONFIGS = {
         "normal_label": "Standard Service",
         "default_mins": 4.0,
         "banner": "Public Service & Citizen Token Management Portal"
-    },
-    "✂️ Salon / Retail / General Queue": {
-        "prefix": "Q-",
-        "entity_label": "Customer",
-        "counters": ["Counter 1", "Counter 2", "Counter 3"],
-        "practitioner": "Service Executive",
-        "priority_label": "Priority / Pre-Booked",
-        "normal_label": "Walk-In",
-        "default_mins": 3.0,
-        "banner": "Universal Walk-In & Appointment Queue System"
     }
 }
 
@@ -375,7 +417,7 @@ def init_db():
     conn = sqlite3.connect(DB_FILE)
     c = conn.cursor()
     c.execute("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
-    c.execute("INSERT OR IGNORE INTO settings (key, value) VALUES ('active_sector', ?)", ("🏥 Clinic & Diagnostic Lab",))
+    c.execute("INSERT OR IGNORE INTO settings (key, value) VALUES ('active_sector', ?)", (DEFAULT_SECTOR,))
 
     c.execute("""
         CREATE TABLE IF NOT EXISTS tickets (
@@ -458,7 +500,7 @@ def get_active_sector():
     c.execute("SELECT value FROM settings WHERE key = 'active_sector'")
     row = c.fetchone()
     conn.close()
-    return row[0] if (row and row[0] in SECTOR_CONFIGS) else "🏥 Clinic & Diagnostic Lab"
+    return row[0] if (row and row[0] in SECTOR_CONFIGS) else DEFAULT_SECTOR
 
 def set_active_sector(sector_name):
     conn = sqlite3.connect(DB_FILE)
@@ -564,7 +606,6 @@ def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins
     now_dt = datetime.now()
     now_str = now_dt.strftime("%Y-%m-%d %H:%M:%S")
 
-    # Handle current ticket at this counter
     c.execute("SELECT token, name, phone, lang, called_at FROM tickets WHERE status = 'serving' AND counter = ?", (counter_name,))
     curr = c.fetchone()
     if curr:
@@ -583,7 +624,6 @@ def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins
             (action, now_str, duration_mins, curr_token)
         )
 
-        # Log Grace Hold or No-Show alert dispatch
         if action == "grace_hold":
             msg, tpl_id, _, _, _, _ = render_template_message(
                 "Grace Period Warning", curr_lang or "en",
@@ -597,7 +637,6 @@ def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins
             )
             log_dispatch(curr_code, f"{curr_name} ({curr_phone or 'Web'})", "WhatsApp", curr_lang or "en", "No-Show Alert", tpl_id, "Sent", msg)
 
-    # Call next highest-priority waiting ticket
     c.execute("""
         SELECT token, name, phone, lang FROM tickets
         WHERE status = 'waiting'
@@ -621,7 +660,6 @@ def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins
         )
         called_ticket = (nxt_tok, nxt_name, counter_name)
 
-        # Dispatch "Now Calling" alert
         call_msg, call_tpl, _, _, _, _ = render_template_message(
             "Now Calling", nxt_lang or "en",
             {
@@ -637,7 +675,6 @@ def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins
 
     conn.commit()
 
-    # Check Proximity Alert (2 Ahead in Queue)
     c.execute("""
         SELECT token, name, phone, lang FROM tickets
         WHERE status = 'waiting'
@@ -654,7 +691,7 @@ def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins
     conn.close()
 
     if len(upcoming) == 3:
-        p_tok, p_name, p_phone, p_lang = upcoming[2]  # 3rd waiting = 2 ahead
+        p_tok, p_name, p_phone, p_lang = upcoming[2]
         p_code = f"{prefix}{p_tok}"
         est_w = max(1, round((2 * smart_avg_mins) / num_counters))
         prox_msg, prox_tpl, _, _, _, _ = render_template_message(
@@ -761,19 +798,26 @@ with st.sidebar:
     st.markdown("### 🎫 CuraFlow Hub")
     role = st.radio("Mode", ["👤 Customer Portal", "🔐 Staff Admin"], label_visibility="collapsed")
     st.divider()
-    st.caption(f"**Active Domain:**\n{active_sector}")
+    st.caption("Quick Sector Switch:")
+    quick_sector = st.selectbox(
+        "Domain",
+        list(SECTOR_CONFIGS.keys()),
+        index=list(SECTOR_CONFIGS.keys()).index(active_sector),
+        label_visibility="collapsed"
+    )
+    if quick_sector != active_sector:
+        set_active_sector(quick_sector)
+        st.rerun()
 
+    st.divider()
     if role == "👤 Customer Portal":
-        auto_refresh = st.toggle("🔄 Live Sync (6s)", value=not is_qr_join_mode)
-        if auto_refresh:
-            components.html(
-                "<script>setTimeout(function(){ window.parent.location.reload(); }, 6000);</script>",
-                height=0
-            )
+        auto_refresh = st.toggle("🔄 Smooth Live Sync (6s)", value=True)
+    else:
+        auto_refresh = False
 
 # --- HERO BANNER ---
 domain_title = active_sector.split(" ", 1)[1]
-pill_text = "📱 QR Express Check-In" if is_qr_join_mode else "🟢 Live Engine Online • Multi-Channel Alerts"
+pill_text = "📱 QR Express Check-In" if is_qr_join_mode else "✨ Universal Multi-Sector Live Hub"
 st.markdown(f"""
 <div class="hero-banner">
     <div>
@@ -784,72 +828,74 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-active_counters = get_active_counters()
-waiting_list = get_waiting_queue()
-grace_list = get_grace_hold_tickets()
-served_count, skipped_count = get_stats()
-smart_avg_mins, is_adaptive = get_smart_avg_service_time(cfg["default_mins"])
+# --- SMOOTH FRAGMENT FOR LIVE COUNTERS & KPIs (NO PAGE FLASH) ---
+@st.fragment(run_every=6 if (role == "👤 Customer Portal" and auto_refresh) else None)
+def render_live_scoreboard():
+    active_counters = get_active_counters()
+    waiting_list = get_waiting_queue()
+    grace_list = get_grace_hold_tickets()
+    served_count, skipped_count = get_stats()
+    smart_avg_mins, is_adaptive = get_smart_avg_service_time(cfg["default_mins"])
 
-# --- NOW SERVING CARDS ---
-st.markdown('<div class="section-label">📢 Now Serving</div>', unsafe_allow_html=True)
-c_cols = st.columns(len(counters))
-for idx, cname in enumerate(counters):
-    with c_cols[idx]:
-        if cname in active_counters:
-            tok, pname, pphone, plang, pcat, is_prio, called_ts = active_counters[cname]
-            tag_cls = "tag-prio" if is_prio == 1 else "tag-norm"
-            st.markdown(f"""
-            <div class="counter-card active">
-                <div class="counter-name">{cname}</div>
-                <div class="counter-token">{prefix}{tok} • {pname}</div>
-                <div class="counter-meta"><span class="{tag_cls}">{pcat}</span>  •  {format_time_short(called_ts)}</div>
-            </div>
-            """, unsafe_allow_html=True)
-        else:
-            st.markdown(f"""
-            <div class="counter-card idle">
-                <div class="counter-name">{cname}</div>
-                <div class="counter-token">Available</div>
-                <div class="counter-meta">Ready for next {cfg['entity_label'].lower()}</div>
-            </div>
-            """, unsafe_allow_html=True)
+    st.markdown('<div class="section-label">📢 Now Serving</div>', unsafe_allow_html=True)
+    c_cols = st.columns(len(counters))
+    for idx, cname in enumerate(counters):
+        with c_cols[idx]:
+            if cname in active_counters:
+                tok, pname, pphone, plang, pcat, is_prio, called_ts = active_counters[cname]
+                tag_cls = "tag-prio" if is_prio == 1 else "tag-norm"
+                st.markdown(f"""
+                <div class="counter-card active">
+                    <div class="counter-name">{cname}</div>
+                    <div class="counter-token">{prefix}{tok} • {pname}</div>
+                    <div class="counter-meta"><span class="{tag_cls}">{pcat}</span>  •  {format_time_short(called_ts)}</div>
+                </div>
+                """, unsafe_allow_html=True)
+            else:
+                st.markdown(f"""
+                <div class="counter-card idle">
+                    <div class="counter-name">{cname}</div>
+                    <div class="counter-token">Available</div>
+                    <div class="counter-meta">Ready for next {cfg['entity_label'].lower()}</div>
+                </div>
+                """, unsafe_allow_html=True)
 
-st.write("")
+    st.write("")
 
-# --- COMPACT KPI STRIP ---
-est_total_wait = round((len(waiting_list) * smart_avg_mins) / len(counters))
-pace_label = f"Adaptive ({smart_avg_mins}m/turn)" if is_adaptive else f"Est. ({smart_avg_mins}m/turn)"
+    est_total_wait = round((len(waiting_list) * smart_avg_mins) / len(counters))
+    pace_label = f"Adaptive ({smart_avg_mins}m/turn)" if is_adaptive else f"Est. ({smart_avg_mins}m/turn)"
 
-k1, k2, k3, k4 = st.columns(4)
-with k1:
-    st.markdown(f"""
-    <div class="kpi-card">
-        <div class="kpi-label">Waiting</div>
-        <div class="kpi-val">{len(waiting_list)}</div>
-        <div class="kpi-sub">{cfg['entity_label']}s in queue</div>
-    </div>""", unsafe_allow_html=True)
-with k2:
-    st.markdown(f"""
-    <div class="kpi-card">
-        <div class="kpi-label">Smart Wait</div>
-        <div class="kpi-val">~{est_total_wait} min</div>
-        <div class="kpi-sub">{pace_label}</div>
-    </div>""", unsafe_allow_html=True)
-with k3:
-    st.markdown(f"""
-    <div class="kpi-card">
-        <div class="kpi-label">Grace Hold</div>
-        <div class="kpi-val">{len(grace_list)}</div>
-        <div class="kpi-sub">{GRACE_PERIOD_MINS}-min reclaim window</div>
-    </div>""", unsafe_allow_html=True)
-with k4:
-    st.markdown(f"""
-    <div class="kpi-card">
-        <div class="kpi-label">Completed</div>
-        <div class="kpi-val">{served_count}</div>
-        <div class="kpi-sub">{skipped_count} skipped today</div>
-    </div>""", unsafe_allow_html=True)
+    k1, k2, k3, k4 = st.columns(4)
+    with k1:
+        st.markdown(f"""
+        <div class="kpi-card kpi-blue">
+            <div class="kpi-label">Waiting</div>
+            <div class="kpi-val">{len(waiting_list)}</div>
+            <div class="kpi-sub">{cfg['entity_label']}s in queue</div>
+        </div>""", unsafe_allow_html=True)
+    with k2:
+        st.markdown(f"""
+        <div class="kpi-card kpi-purple">
+            <div class="kpi-label">Smart Wait</div>
+            <div class="kpi-val">~{est_total_wait} min</div>
+            <div class="kpi-sub">{pace_label}</div>
+        </div>""", unsafe_allow_html=True)
+    with k3:
+        st.markdown(f"""
+        <div class="kpi-card kpi-amber">
+            <div class="kpi-label">Grace Hold</div>
+            <div class="kpi-val">{len(grace_list)}</div>
+            <div class="kpi-sub">{GRACE_PERIOD_MINS}-min reclaim window</div>
+        </div>""", unsafe_allow_html=True)
+    with k4:
+        st.markdown(f"""
+        <div class="kpi-card kpi-emerald">
+            <div class="kpi-label">Completed</div>
+            <div class="kpi-val">{served_count}</div>
+            <div class="kpi-sub">{skipped_count} skipped today</div>
+        </div>""", unsafe_allow_html=True)
 
+render_live_scoreboard()
 st.divider()
 
 # ==========================================
@@ -875,7 +921,9 @@ if role == "👤 Customer Portal":
                     st.error("Please enter your name to continue.")
                 else:
                     is_prio = 1 if cat_choice == cfg["priority_label"] else 0
-                    next_wait = max(1, round(((len(waiting_list) + 1) * smart_avg_mins) / len(counters)))
+                    curr_waiting = get_waiting_queue()
+                    smart_avg_mins, _ = get_smart_avg_service_time(cfg["default_mins"])
+                    next_wait = max(1, round(((len(curr_waiting) + 1) * smart_avg_mins) / len(counters)))
                     new_token, issued_msg = add_ticket(
                         user_name.strip(), user_phone.strip(), lang_choice,
                         cat_choice, is_prio, active_sector, prefix, counters[0], next_wait
@@ -887,10 +935,10 @@ if role == "👤 Customer Portal":
             t_num, t_name, t_phone, t_cat, t_pref, t_msg = st.session_state.last_ticket
             st.markdown(f"""
             <div class="ticket-pass">
-                <div style="font-size:0.74rem; color:#94a3b8; text-transform:uppercase; letter-spacing:0.08em;">CuraFlow Digital Pass</div>
+                <div style="font-size:0.74rem; color:#e0e7ff; text-transform:uppercase; letter-spacing:0.08em;">CuraFlow Digital Pass</div>
                 <div class="ticket-pass-num">{t_pref}{t_num}</div>
-                <div style="font-size:1rem; font-weight:600; color:#f8fafc;">{t_name}</div>
-                <div style="font-size:0.8rem; color:#94a3b8; margin-top:0.2rem;">{t_cat}</div>
+                <div style="font-size:1rem; font-weight:700; color:#ffffff;">{t_name}</div>
+                <div style="font-size:0.8rem; color:#bae6fd; margin-top:0.2rem;">{t_cat}</div>
             </div>
             """, unsafe_allow_html=True)
             qr_col1, qr_col2, qr_col3 = st.columns([1, 1.1, 1])
@@ -898,44 +946,51 @@ if role == "👤 Customer Portal":
                 st.write("")
                 st.image(generate_qr(f"Token {t_pref}{t_num} | {t_name} | {t_cat}"), use_container_width=True)
 
-            # One-Click WhatsApp Self-Save Pass
             clean_digits = "".join(ch for ch in t_phone if ch.isdigit())
             wa_link = f"https://wa.me/{clean_digits}?text={quote(t_msg)}" if clean_digits else f"https://wa.me/?text={quote(t_msg)}"
             st.link_button("📲 Save Digital Pass on WhatsApp", wa_link, use_container_width=True)
 
-        if grace_list:
-            st.write("")
-            st.warning(f"⏳ **Grace-Period Hold ({GRACE_PERIOD_MINS} mins):**")
-            for g_tok, g_name, _, _, _, g_called, _ in grace_list:
-                mins_passed = elapsed_mins_since(g_called)
-                remaining = max(0.0, round(GRACE_PERIOD_MINS - mins_passed, 1))
-                st.caption(f"• **{prefix}{g_tok}** ({g_name}) — {remaining}m left to reclaim at desk")
-
     with right_col:
-        st.markdown('<div class="section-label">⏳ Up Next in Queue</div>', unsafe_allow_html=True)
-        if not waiting_list:
-            st.info("Queue is clear — walk straight up to any available counter!")
-        else:
-            for idx, (token, name, phone, lang_c, category, is_prio, joined_at, reinstated) in enumerate(waiting_list):
-                wait_mins = round(((idx + 1) * smart_avg_mins) / len(counters))
-                if is_prio == 1:
-                    badge_html = f'<span class="tag-prio">{category}</span>'
-                elif reinstated == 1:
-                    badge_html = '<span class="tag-grace">Grace Reclaimed</span>'
-                else:
-                    badge_html = f'<span class="tag-norm">{category}</span>'
+        @st.fragment(run_every=6 if auto_refresh else None)
+        def render_customer_waiting_list():
+            waiting_list = get_waiting_queue()
+            grace_list = get_grace_hold_tickets()
+            smart_avg_mins, _ = get_smart_avg_service_time(cfg["default_mins"])
 
-                prox_tag = '  <span class="tag-grace">🔔 Next Up</span>' if idx < 2 else ""
-                st.markdown(f"""
-                <div class="queue-item">
-                    <div>
-                        <span class="token-badge">{prefix}{token}</span>
-                        <strong style="color:#f8fafc; font-size:0.96rem;">{name}</strong>
-                          {badge_html}{prox_tag}
+            st.markdown('<div class="section-label">⏳ Up Next in Queue</div>', unsafe_allow_html=True)
+            if not waiting_list:
+                st.info("Queue is clear — walk straight up to any available counter!")
+            else:
+                for idx, (token, name, phone, lang_c, category, is_prio, joined_at, reinstated) in enumerate(waiting_list):
+                    wait_mins = round(((idx + 1) * smart_avg_mins) / len(counters))
+                    if is_prio == 1:
+                        badge_html = f'<span class="tag-prio">{category}</span>'
+                    elif reinstated == 1:
+                        badge_html = '<span class="tag-grace">Grace Reclaimed</span>'
+                    else:
+                        badge_html = f'<span class="tag-norm">{category}</span>'
+
+                    prox_tag = '  <span class="tag-grace">🔔 Next Up</span>' if idx < 2 else ""
+                    st.markdown(f"""
+                    <div class="queue-item">
+                        <div>
+                            <span class="token-badge">{prefix}{token}</span>
+                            <strong style="color:#ffffff; font-size:0.96rem;">{name}</strong>
+                              {badge_html}{prox_tag}
+                        </div>
+                        <div class="wait-pill">~{wait_mins} min wait  •  {lang_c.upper()}  •  {format_time_short(joined_at)}</div>
                     </div>
-                    <div class="wait-pill">~{wait_mins} min wait  •  {lang_c.upper()}  •  {format_time_short(joined_at)}</div>
-                </div>
-                """, unsafe_allow_html=True)
+                    """, unsafe_allow_html=True)
+
+            if grace_list:
+                st.write("")
+                st.warning(f"⏳ **Grace-Period Hold ({GRACE_PERIOD_MINS} mins):**")
+                for g_tok, g_name, _, _, _, g_called, _ in grace_list:
+                    mins_passed = elapsed_mins_since(g_called)
+                    remaining = max(0.0, round(GRACE_PERIOD_MINS - mins_passed, 1))
+                    st.caption(f"• **{prefix}{g_tok}** ({g_name}) — {remaining}m left to reclaim at desk")
+
+        render_customer_waiting_list()
 
 # ==========================================
 # VIEW 2: STAFF ADMIN PANEL
@@ -960,6 +1015,11 @@ else:
             st.caption("Default demo PIN: `admin123`")
 
     else:
+        active_counters = get_active_counters()
+        waiting_list = get_waiting_queue()
+        grace_list = get_grace_hold_tickets()
+        smart_avg_mins, _ = get_smart_avg_service_time(cfg["default_mins"])
+
         top1, top2, top3 = st.columns([2.2, 1.5, 0.8])
         with top1:
             selected_counter = st.selectbox("Operating Station", counters, label_visibility="collapsed")
@@ -1000,7 +1060,6 @@ else:
                 reset_all_data()
                 st.rerun()
 
-        # Quick WhatsApp Dispatch Bar for Currently Serving Token at Selected Counter
         if selected_counter in active_counters:
             s_tok, s_name, s_phone, s_lang, s_cat, _, _ = active_counters[selected_counter]
             s_code = f"{prefix}{s_tok}"
@@ -1044,7 +1103,7 @@ else:
                     <div class="queue-item">
                         <div>
                             <span class="token-badge">{prefix}{token}</span>
-                            <strong style="color:#f8fafc;">{name}</strong>
+                            <strong style="color:#ffffff;">{name}</strong>
                               {badge_html}
                         </div>
                         <div class="wait-pill">{phone or 'No phone'}  •  {lang_c.upper()}  •  {format_time_short(joined_at)}</div>
