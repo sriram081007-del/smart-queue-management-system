@@ -601,10 +601,11 @@ def get_stats():
     return served, skipped
 
 def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins, num_counters, action="completed"):
-    conn = sqlite3.connect(DB_FILE)
+    conn = sqlite3.connect(DB_FILE, timeout=15)
     c = conn.cursor()
     now_dt = datetime.now()
     now_str = now_dt.strftime("%Y-%m-%d %H:%M:%S")
+    pending_logs = []
 
     c.execute("SELECT token, name, phone, lang, called_at FROM tickets WHERE status = 'serving' AND counter = ?", (counter_name,))
     curr = c.fetchone()
@@ -629,13 +630,13 @@ def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins
                 "Grace Period Warning", curr_lang or "en",
                 {"patient_name": curr_name, "token_id": curr_code, "counter_name": counter_name}
             )
-            log_dispatch(curr_code, f"{curr_name} ({curr_phone or 'Web'})", "WhatsApp + SMS", curr_lang or "en", "Grace Period Warning", tpl_id, "Sent", msg)
+            pending_logs.append((curr_code, f"{curr_name} ({curr_phone or 'Web'})", "WhatsApp + SMS", curr_lang or "en", "Grace Period Warning", tpl_id, "Sent", msg))
         elif action == "skipped":
             msg, tpl_id, _, _, _, _ = render_template_message(
                 "No-Show Alert", curr_lang or "en",
                 {"patient_name": curr_name, "token_id": curr_code}
             )
-            log_dispatch(curr_code, f"{curr_name} ({curr_phone or 'Web'})", "WhatsApp", curr_lang or "en", "No-Show Alert", tpl_id, "Sent", msg)
+            pending_logs.append((curr_code, f"{curr_name} ({curr_phone or 'Web'})", "WhatsApp", curr_lang or "en", "No-Show Alert", tpl_id, "Sent", msg))
 
     c.execute("""
         SELECT token, name, phone, lang FROM tickets
@@ -671,9 +672,7 @@ def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins
             }
         )
         ch = "WhatsApp" if nxt_phone else "Live Display"
-        log_dispatch(nxt_code, f"{nxt_name} ({nxt_phone or 'Web'})", ch, nxt_lang or "en", f"Now Calling ({counter_name})", call_tpl, "Delivered", call_msg)
-
-    conn.commit()
+        pending_logs.append((nxt_code, f"{nxt_name} ({nxt_phone or 'Web'})", ch, nxt_lang or "en", f"Now Calling ({counter_name})", call_tpl, "Delivered", call_msg))
 
     c.execute("""
         SELECT token, name, phone, lang FROM tickets
@@ -688,6 +687,7 @@ def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins
         LIMIT 3
     """)
     upcoming = c.fetchall()
+    conn.commit()
     conn.close()
 
     if len(upcoming) == 3:
@@ -698,7 +698,10 @@ def advance_queue_for_counter(counter_name, prefix, practitioner, smart_avg_mins
             "Proximity Alert (2 Ahead)", p_lang or "en",
             {"patient_name": p_name, "token_id": p_code, "counter_name": counter_name, "est_wait": est_w}
         )
-        log_dispatch(p_code, f"{p_name} ({p_phone or 'Web'})", "WhatsApp", p_lang or "en", "Proximity Alert (2 Ahead)", prox_tpl, "Auto-Triggered", prox_msg)
+        pending_logs.append((p_code, f"{p_name} ({p_phone or 'Web'})", "WhatsApp", p_lang or "en", "Proximity Alert (2 Ahead)", prox_tpl, "Auto-Triggered", prox_msg))
+
+    for log_entry in pending_logs:
+        log_dispatch(*log_entry)
 
     return called_ticket
 
